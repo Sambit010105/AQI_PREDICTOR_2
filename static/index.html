@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eef3f1">
+  <title>Siliguri Air Quality | AQI Predictor</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="/" aria-label="AirScope home">
+        <span class="brand-mark">A</span><span>airscope<span class="brand-dot">.</span></span>
+      </a>
+      <div class="nav-label">WORKSPACE</div>
+      <div class="nav-item active"><span class="nav-icon">◉</span> City overview</div>
+      <div class="nav-item muted"><span class="nav-icon">⌁</span> Forecast model</div>
+      <div class="side-spacer"></div>
+      <div class="source-card">
+        <span class="source-dot"></span>
+        <div><strong>Data source</strong><small>April 2025 · hourly CSV</small></div>
+      </div>
+      <div class="sidebar-foot">FINAL YEAR PROJECT<br><span>Air quality intelligence</span></div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="breadcrumb">India <span>/</span> West Bengal <span>/</span> <b>Siliguri</b></div>
+        <div class="top-actions"><span class="data-pill"><i></i> Historical dataset</span><button class="icon-button" title="Refresh data" id="refresh">↻</button></div>
+      </header>
+
+      <section class="page-heading">
+        <div><div class="eyebrow">CITY AIR QUALITY</div><h1>Siliguri <span class="pin">⌖</span></h1><p>Monitor recent air quality and explore a one-hour AQI estimate.</p></div>
+        <div class="date-chip"><span class="calendar">▦</span><div><small>DATA WINDOW</small><strong id="date-window">Loading…</strong></div></div>
+      </section>
+
+      <section class="metrics-grid" aria-label="AQI overview">
+        <article class="metric-card primary-card">
+          <div class="card-top"><span class="metric-label">LATEST RECORDED AQI</span><span class="live-tag"><i></i> DATA</span></div>
+          <div class="aqi-line"><strong id="latest-aqi">--</strong><span class="aqi-category" id="latest-category">Loading</span></div>
+          <div class="metric-foot"><span>At <b id="latest-time">--</b></span><span class="trend-label">Hourly observation</span></div>
+          <div class="accent-orbit orbit-one"></div><div class="accent-orbit orbit-two"></div>
+        </article>
+        <article class="metric-card forecast-card">
+          <div class="card-top"><span class="metric-label">NEXT-HOUR ESTIMATE</span><span class="model-tag">RIDGE MODEL</span></div>
+          <div class="aqi-line"><strong id="forecast-aqi">--</strong><span class="aqi-category" id="forecast-category">Loading</span></div>
+          <div class="metric-foot"><span>For <b id="forecast-time">--</b></span><span class="trend-label">Prototype forecast</span></div>
+          <div class="forecast-mark">↗</div>
+        </article>
+        <article class="metric-card stat-card">
+          <div class="card-top"><span class="metric-label">DATA COVERAGE</span><span class="soft-icon">◷</span></div>
+          <div class="stat-value" id="coverage">--<small> hours</small></div>
+          <div class="metric-foot"><span><b id="valid-count">--</b> with AQI readings</span><span class="coverage-bar"><i id="coverage-fill"></i></span></div>
+        </article>
+      </section>
+
+      <section class="chart-card">
+        <div class="section-head">
+          <div><div class="eyebrow">HOURLY TREND</div><h2>Air quality history</h2><p>Recent AQI observations from the supplied dataset</p></div>
+          <div class="chart-controls"><button class="range-btn" data-hours="24">24H</button><button class="range-btn" data-hours="72">3D</button><button class="range-btn selected" data-hours="168">7D</button></div>
+        </div>
+        <div class="chart-legend"><span><i class="legend-dot"></i> AQI</span><span class="chart-note">Lower values indicate cleaner air</span></div>
+        <div class="chart-wrap"><div class="y-labels" id="y-labels"></div><svg id="aqi-chart" role="img" aria-label="Hourly AQI history chart" viewBox="0 0 900 260" preserveAspectRatio="none"></svg></div>
+        <div class="x-labels" id="x-labels"></div>
+      </section>
+
+      <section class="lower-grid">
+        <article class="pollutant-card">
+          <div class="section-head compact"><div><div class="eyebrow">LATEST READINGS</div><h2>Pollutant levels</h2></div><span class="unit-label">Dataset units</span></div>
+          <div class="pollutant-list" id="pollutants"><div class="loading-line">Loading pollutant readings…</div></div>
+        </article>
+        <article class="model-card">
+          <div class="section-head compact"><div><div class="eyebrow">MODEL SNAPSHOT</div><h2>Forecast performance</h2></div><span class="model-icon">✳</span></div>
+          <div class="model-compare">
+            <div><small>Ridge regression MAE</small><strong id="ridge-mae">--</strong><span>AQI points</span></div>
+            <div class="compare-divider"></div>
+            <div><small>Persistence baseline MAE</small><strong id="baseline-mae">--</strong><span>AQI points</span></div>
+          </div>
+          <div class="insight"><span>↗</span><p id="model-insight">Comparing the ML model against a simple forecast baseline.</p></div>
+        </article>
+      </section>
+      <footer class="disclaimer"><span>ⓘ</span> Prototype trained on one month of historical Siliguri data. The estimate is not a live reading or health advisory.</footer>
+    </main>
+  </div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

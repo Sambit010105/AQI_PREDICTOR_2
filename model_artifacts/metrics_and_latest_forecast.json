@@ -1,0 +1,24 @@
+{
+  "city": "Siliguri",
+  "data_rows_after_cleaning": 720,
+  "hourly_rows_with_AQI": 638,
+  "usable_next_hour_examples": 637,
+  "train_examples": 493,
+  "holdout_examples": 144,
+  "chronological_cutoff": "2025-04-25 00:00:00",
+  "holdout_metrics": {
+    "Ridge regression": {
+      "MAE": 11.402,
+      "RMSE": 13.916
+    },
+    "Persistence baseline": {
+      "MAE": 4.75,
+      "RMSE": 6.88
+    }
+  },
+  "latest_hour_in_source": "2025-04-30 23:00:00",
+  "forecast_for": "2025-05-01 00:00:00",
+  "forecast_AQI": 85.29,
+  "forecast_category": "Satisfactory",
+  "caveat": "Forecast beyond April is an extrapolation from one month of historical hourly data, not a live AQI reading."
+}
